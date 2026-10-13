@@ -53,6 +53,11 @@ vim.api.nvim_create_autocmd('PackChanged', {
       return
     end
 
+    if name == 'markdown-preview.nvim' then
+      run_build(name, { 'sh', './install.sh' }, vim.fs.joinpath(ev.data.path, 'app'))
+      return
+    end
+
     if name == 'nvim-treesitter' then
       if not ev.data.active then vim.cmd.packadd 'nvim-treesitter' end
       vim.cmd 'TSUpdate'
