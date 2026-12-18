@@ -111,6 +111,8 @@ local servers = {
   pyright = { settings = { pyright = { typeCheckingMode = 'basic', reportFunctionMemberAccess = false } } },
   ts_ls = {},
   terraformls = {},
+  -- Spelling and grammar checking (English), limited to prose documents (no code files)
+  harper_ls = { filetypes = { 'markdown', 'text', 'gitcommit', 'tex', 'typst', 'asciidoc' } },
   --
   -- Some languages (like rust) have entire language plugins that can be useful:
   --    https://github.com/mrcjkb/rustaceanvim
